@@ -10,6 +10,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Musician card tokens (Figma: jamstaxx profile-card) */
+  --color-surface: #17161b; /* Surface/default */
+  --color-surface-brand: #4e12be; /* Surface/brand */
+  --color-border: #2f2d35; /* Border/default */
+  --color-available: #07e519; /* availability text (unbound in Figma) */
+  --color-placeholder: #71717a; /* plain gray photo box */
+  --font-display: var(--font-outfit), var(--font-geist-sans), sans-serif; /* Font family/heading */
 }
 
 @media (prefers-color-scheme: dark) {
