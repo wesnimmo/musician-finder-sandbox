@@ -1,4 +1,5 @@
 import type { Database } from "@/types/supabase";
+import { MusicianCard } from "./ui/MusicianCard";
 
 type Genre = Database["public"]["Tables"]["genres"]["Row"];
 
@@ -15,6 +16,14 @@ export function HomeView({ data, error }: HomeViewProps) {
         <pre className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
           {error ? `Error: ${error.message}` : JSON.stringify(data, null, 2)}
         </pre>
+        <MusicianCard
+          displayName="New musician"
+          age={47}
+          genre="Punk"
+          city="Portland"
+          instrument="Bass"
+          availability="Open to gigs"
+        />
       </main>
     </div>
   );
