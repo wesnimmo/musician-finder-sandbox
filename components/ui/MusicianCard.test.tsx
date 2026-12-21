@@ -26,6 +26,11 @@ describe("MusicianCard", () => {
     expect(screen.getByText("Open to gigs")).toBeInTheDocument();
   });
 
+  it("colors availability with the Success/500 token", () => {
+    render(<MusicianCard {...props} />);
+    expect(screen.getByText("Open to gigs")).toHaveClass("text-success-500");
+  });
+
   it("draws the photo as a plain box, with no image", () => {
     render(<MusicianCard {...props} />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
