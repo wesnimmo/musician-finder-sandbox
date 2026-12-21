@@ -14,7 +14,7 @@ Musician Finder (`musician-finder`) is a location-aware web platform that helps 
 - **Server vs. Client Components:** Default to Server Components (`.tsx`). Add `'use client'` only to leaf components requiring interactive React state, browser APIs, or form submission handlers.
 - **Type Safety:** Strict TypeScript everywhere. Database response types must be generated via Supabase CLI and imported from `@/types/supabase`. Do not use `any`.
 - **Design Context (Figma MCP):** Use the Figma MCP server to inspect component tokens, spacing, and layouts directly from design frames.
-- **UI Components (v0):** Use v0 for initial raw component generation. Use Cursor + Figma MCP to inspect, refine, and connect state to those components.
+- **UI Components:** Choose the route by how finished the Figma design is. A finished frame with bound variables is built in Cursor from the frame link with the Figma MCP, with no v0. A rough or unsettled sketch is explored in v0 first, then finished in Figma, then built the direct way; treat v0 code as a sketch. Small tweaks to an existing component go through Cursor + Figma MCP. When generating a component, only edit the files you were asked to edit, and report anything else that should change instead of changing it.
 - **Styling Architecture:** Use Tailwind CSS utility classes and design tokens defined in `app/globals.css`. Do not hardcode hex values (e.g., `#3B82F6`) inside component files. Use semantic color tokens like `bg-primary`, `text-muted-foreground`, and `border-border`.
 - **Typography & Layout:** Apply responsive Tailwind layout utilities (`flex`, `grid`, `gap-*`, `container`). Keep typography hierarchy consistent using standard HTML elements (`<h1>`-`<h3>`, `<p>`) styled with Tailwind text utilities.
 
