@@ -15,7 +15,7 @@
   --color-surface: #17161b; /* Surface/default */
   --color-surface-brand: #4e12be; /* Surface/brand */
   --color-border: #2f2d35; /* Border/default */
-  --color-available: #07e519; /* availability text (unbound in Figma) */
+  --color-success-500: #29c011; /* Success/500 (availability text) */
   --color-placeholder: #71717a; /* plain gray photo box */
   --font-display: var(--font-outfit), var(--font-geist-sans), sans-serif; /* Font family/heading */
 }

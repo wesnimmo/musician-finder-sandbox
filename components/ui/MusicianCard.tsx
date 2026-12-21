@@ -40,7 +40,7 @@ export function MusicianCard({
           {city}
         </p>
         <div className="flex items-center justify-between px-1.75 pt-3">
-          <p className="text-xs font-medium leading-4 text-available">
+          <p className="text-xs font-medium leading-4 text-success-500">
             {availability}
           </p>
         </div>
