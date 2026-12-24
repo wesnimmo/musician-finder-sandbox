@@ -15,7 +15,7 @@ export async function searchMusicians({
   const { data, error } = await supabase
     .from("musician_search_cards")
     .select(
-      "id, display_name, zip_code, avatar_url, primary_instrument_id, primary_genre_id, age",
+      "id, display_name, zip_code, avatar_url, primary_instrument_id, primary_genre_id, age, city, instrument, genre, availability",
     )
     .eq("zip_code", zip)
 
