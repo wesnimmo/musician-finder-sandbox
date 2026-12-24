@@ -48,6 +48,7 @@ export type Database = {
           venue: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           band_id: string
           city?: string | null
@@ -81,6 +82,7 @@ export type Database = {
           influence_name: string
           rank: number
         }
+        ComputedFields: never
         Insert: {
           band_id: string
           id?: string
@@ -115,6 +117,7 @@ export type Database = {
           role: string | null
           status: Database["public"]["Enums"]["member_status"]
         }
+        ComputedFields: never
         Insert: {
           band_id: string
           id?: string
@@ -176,6 +179,7 @@ export type Database = {
           id: string
           instrument_id: string
         }
+        ComputedFields: never
         Insert: {
           band_id: string
           created_at?: string
@@ -219,6 +223,7 @@ export type Database = {
           updated_at: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -281,6 +286,7 @@ export type Database = {
           responded_at: string | null
           status: Database["public"]["Enums"]["connection_status"]
         }
+        ComputedFields: never
         Insert: {
           addressee_id: string
           created_at?: string
@@ -334,6 +340,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -353,6 +360,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           id?: string
@@ -376,6 +384,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           connection_id: string
@@ -421,6 +430,7 @@ export type Database = {
           availability: Database["public"]["Enums"]["availability_type"]
           musician_id: string
         }
+        ComputedFields: never
         Insert: {
           availability: Database["public"]["Enums"]["availability_type"]
           musician_id: string
@@ -451,6 +461,7 @@ export type Database = {
           genre_id: string
           musician_id: string
         }
+        ComputedFields: never
         Insert: {
           genre_id: string
           musician_id: string
@@ -490,6 +501,7 @@ export type Database = {
           musician_id: string
           rank: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           influence_name: string
@@ -526,6 +538,7 @@ export type Database = {
           musician_id: string
           proficiency: Database["public"]["Enums"]["proficiency"] | null
         }
+        ComputedFields: never
         Insert: {
           instrument_id: string
           is_primary?: boolean
@@ -578,6 +591,7 @@ export type Database = {
           updated_at: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliated_band_name?: string | null
           auth_user_id: string
@@ -640,6 +654,7 @@ export type Database = {
           state: string
           zip: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           latitude: number
@@ -661,31 +676,18 @@ export type Database = {
       musician_search_cards: {
         Row: {
           age: number | null
+          availability: string | null
           avatar_url: string | null
+          city: string | null
           display_name: string | null
+          genre: string | null
           id: string | null
+          instrument: string | null
           primary_genre_id: string | null
           primary_instrument_id: string | null
           zip_code: string | null
         }
-        Insert: {
-          age?: never
-          avatar_url?: string | null
-          display_name?: string | null
-          id?: string | null
-          primary_genre_id?: string | null
-          primary_instrument_id?: string | null
-          zip_code?: string | null
-        }
-        Update: {
-          age?: never
-          avatar_url?: string | null
-          display_name?: string | null
-          id?: string | null
-          primary_genre_id?: string | null
-          primary_instrument_id?: string | null
-          zip_code?: string | null
-        }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "musicians_primary_genre_id_fkey"

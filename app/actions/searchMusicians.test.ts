@@ -22,6 +22,18 @@ describe("searchMusicians", () => {
         const url = new URL(request.url)
         // Supabase encodes filters as query params: ?zip_code=eq.97201
         expect(url.searchParams.get("zip_code")).toBe("eq.97201")
+        const selectedColumns = (url.searchParams.get("select") ?? "")
+          .split(",")
+          .map((column) => column.trim())
+        expect(selectedColumns).toEqual(
+          expect.arrayContaining([
+            "city",
+            "instrument",
+            "genre",
+            "availability",
+          ]),
+        )
+        expect(selectedColumns).not.toContain("date_of_birth")
         return HttpResponse.json([
           {
             id: "11111111-1111-1111-1111-111111111111",
