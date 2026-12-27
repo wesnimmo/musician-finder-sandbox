@@ -16,6 +16,15 @@ describe("MusicianCard", () => {
     expect(screen.getByText("New musician 47")).toBeInTheDocument();
   });
 
+  it("shows the name without an age when age is missing", () => {
+    render(<MusicianCard {...props} age={null} />);
+    expect(screen.getByText("New musician")).toBeInTheDocument();
+    expect(
+      screen.getByRole("article", { name: "New musician, Bass" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/null/)).not.toBeInTheDocument();
+  });
+
   it("shows genre, instrument, city and availability", () => {
     render(<MusicianCard {...props} />);
     expect(screen.getByText("hard rock")).toBeInTheDocument();
