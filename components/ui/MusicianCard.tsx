@@ -1,6 +1,6 @@
 export type MusicianCardProps = {
   displayName: string;
-  age: number;
+  age: number | null;
   genre: string;
   city: string;
   instrument: string;
@@ -17,13 +17,17 @@ export function MusicianCard({
 }: MusicianCardProps) {
   return (
     <article
-      aria-label={`${displayName}, ${age}, ${instrument}`}
+      aria-label={
+        age == null
+          ? `${displayName}, ${instrument}`
+          : `${displayName}, ${age}, ${instrument}`
+      }
       className="flex w-60 flex-col gap-0.5 overflow-hidden rounded-xl border border-border bg-surface font-sans"
     >
       <div className="flex flex-col">
         <div className="relative h-41.5 w-full rounded-t-xl bg-placeholder">
           <p className="absolute right-0 top-0 rounded-tr-xl bg-surface/80 p-1 text-right text-xs font-medium leading-4 text-white">
-            {displayName} {age}
+            {age == null ? displayName : `${displayName} ${age}`}
           </p>
         </div>
         <p className="flex h-6 w-27.25 items-center justify-end bg-surface-brand p-0.5 font-display text-xl font-extrabold leading-6 text-white">
