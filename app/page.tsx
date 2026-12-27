@@ -1,10 +1,15 @@
 import { HomeView } from "@/components/HomeView";
-import { createClient } from "@/lib/supabase/server";
+import { searchMusicians } from "@/app/actions/searchMusicians";
 
 export default async function Home() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("genres").select("*");
-  console.log({ data, error });
+  let musicians: Awaited<ReturnType<typeof searchMusicians>> = [];
+  let error: string | null = null;
 
-  return <HomeView data={data} error={error} />;
+  try {
+    musicians = await searchMusicians({ zip: "97201" });
+  } catch (e) {
+    error = e instanceof Error ? e.message : "Search failed";
+  }
+
+  return <HomeView musicians={musicians} error={error} />;
 }
