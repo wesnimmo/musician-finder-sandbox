@@ -1,30 +1,29 @@
-import { MusicianCard } from "@/components/ui/MusicianCard";
 import type { Database } from "@/types/supabase";
+import { MusicianCard } from "@/components/ui/MusicianCard";
 
-type Genre = Database["public"]["Tables"]["genres"]["Row"];
+type MusicianSearchCard =
+  Database["public"]["Views"]["musician_search_cards"]["Row"];
 
 type HomeViewProps = {
-  data: Genre[] | null;
-  error: { message: string } | null;
+  musicians: MusicianSearchCard[];
+  error: string | null;
 };
 
-export function HomeView({ data, error }: HomeViewProps) {
+export function HomeView({ musicians, error }: HomeViewProps) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <h1>Stuff goes here</h1>
+    <main>
+      {error && <p role="alert">{error}</p>}
+      {musicians.map((m) => (
         <MusicianCard
-          displayName="New musician"
-          age={47}
-          genre="hard rock"
-          city="Portland"
-          instrument="Bass"
-          availability="Open to gigs"
+          key={m.id}
+          displayName={m.display_name ?? "Unnamed musician"}
+          age={m.age}
+          city={m.city ?? ""}
+          instrument={m.instrument ?? ""}
+          genre={m.genre ?? ""}
+          availability={m.availability ?? ""}
         />
-        <pre className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-          {error ? `Error: ${error.message}` : JSON.stringify(data, null, 2)}
-        </pre>
-      </main>
-    </div>
+      ))}
+    </main>
   );
 }
