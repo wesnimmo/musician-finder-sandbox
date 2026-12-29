@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+# Musician Finder sandbox
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A Next.js and Supabase learning repo for location-aware musician search.
+The home page lists public musician cards for one zip code.
+This is a sandbox: the choices here favor a clear architecture over a finished product.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Copy `.env.example` to `.env.local` and fill in the two public names.
+   Do not commit `.env.local`.
+2. `npm install`
+3. `npm run dev`
 
-## Learn More
+Tests: `npm run test`. They mock Supabase. They never hit the live database.
 
-To learn more about Next.js, take a look at the following resources:
+## Agent context files
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | Who reads it | Job |
+| --- | --- | --- |
+| `AGENTS.md` | Coding agents, every session | Always-on facts: commands, style, security, PR rules |
+| `.cursor/rules/ui-boundary.mdc` | Cursor, for `components/ui/**` | Those files draw UI. They do not fetch data |
+| `.cursor/skills/tdd-supabase-action/SKILL.md` | Cursor, on demand | Test-first loop for a Supabase Server Action |
+| `.cursor/skills/prepare-pr/SKILL.md` | Cursor, only after `/prepare-pr` | Local checks and PR text. Does not push |
+| `CONTEXT.md` | You, and an agent you point at it | Domain words. No SQL |
+| `docs/adr/` | Humans | One hard decision per file. Never edited |
+| `CLAUDE.md` | Claude Code, if you run that CLI | One line: `@AGENTS.md` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cursor does not need `CLAUDE.md`. This repo has one so Claude Code can share the same instructions.
 
-## Deploy on Vercel
+## Decisions worth opening
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ADR 0002](docs/adr/0002-security-definer-search-view.md) — the public card is a view; the birthday stays off it
+- [ADR 0005](docs/adr/0005-choose-ui-route-by-design-maturity.md) — the UI route follows how finished the Figma frame is
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Vercel builds Production from `main` and Preview from other branches.
+The two `NEXT_PUBLIC_` names live in Vercel. The service-role key does not.
+```
