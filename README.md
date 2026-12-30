@@ -23,9 +23,8 @@ Tests: `npm run test`. They mock Supabase. They never hit the live database.
 | `.cursor/skills/prepare-pr/SKILL.md` | Cursor, only after `/prepare-pr` | Local checks and PR text. Does not push |
 | `CONTEXT.md` | You, and an agent you point at it | Domain words. No SQL |
 | `docs/adr/` | Humans | One hard decision per file. Never edited |
-| `CLAUDE.md` | Claude Code, if you run that CLI | One line: `@AGENTS.md` |
 
-Cursor does not need `CLAUDE.md`. This repo has one so Claude Code can share the same instructions.
+This repo does not keep a CLAUDE.md. Current Claude Code reads AGENTS.md when no CLAUDE.md is present. Older Claude Code still needs that file. The shared instruction file is AGENTS.md.
 
 ## Decisions worth opening
 
