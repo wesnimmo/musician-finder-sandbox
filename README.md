@@ -1,4 +1,3 @@
-```
 # Musician Finder sandbox
 
 A Next.js and Supabase learning repo for location-aware musician search.
@@ -37,4 +36,3 @@ Cursor does not need `CLAUDE.md`. This repo has one so Claude Code can share the
 
 Vercel builds Production from `main` and Preview from other branches.
 The two `NEXT_PUBLIC_` names live in Vercel. The service-role key does not.
-```
